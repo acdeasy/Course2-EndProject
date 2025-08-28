@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BATCHES</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        form {
+            max-width: 400px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 8px 12px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Batch Actions</h2>
+    <form action="BatchServlet" method="post">
+        <!-- Choose the action -->
+        <label for="action">Choose Action:</label>
+        <select name="action" id="action" required>
+            <option value="">-- Select --</option>
+            <option value="add-part">Add Participant to Batch</option>
+            <option value="lookup">View Batch Roster</option>
+        </select>
+
+        <!-- Participant fields -->
+        <label for="partID">Participant ID</label>
+        <input type="number" name="partID" id="partID">
+
+		<!--  Batch fields -->
+        <label for="batchName">Batch Name</label>
+        <select name="batchID" id="batchID">
+		    <option value="">-- Select Batch --</option>
+		    <option value="1">Morning</option>
+		    <option value="2">Evening</option>
+		</select>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        // Adjust required fields dynamically based on action
+        const action = document.getElementById('action');
+        const partid = document.getElementById('partID');
+        const batchid = document.getElementById('batchID');
+
+        action.addEventListener('change', function() {
+            // Reset required attributes
+            batchid.required = true;
+            name.required = false;
+
+            if (this.value === 'lookup') {
+                name.required = true;
+            }
+        });
+    </script>
+</body>
+</html>
